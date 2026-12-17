@@ -1,9 +1,10 @@
-import { faGithub } from '@fortawesome/free-brands-svg-icons'
+import { faLock } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import Heading from './Heading'
 import DarkModeButton from './DarkModeButton'
 import NavContainer from './NavContainer'
 import MobileMenu from './MobileMenu'
+import projects from '../data/projects'
 
 const Projects = () => {
   return (
@@ -29,35 +30,44 @@ const Projects = () => {
         </div>
 
         <p className="abt-myself mt-4 max-w-[540px]">
-          A few things I build and maintain while learning in public.
+          Full-stack applications, APIs, and containerized systems from my resume.
         </p>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 lg:max-w-[760px]">
-          <div className="skbox flex flex-col gap-4 border p-5">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <h2 className="page-title text-[24px] sm:text-[26px]">Docker Learning</h2>
-                <p className="abt-myself mt-2 max-w-[560px]">
-                  This is where I learn Docker, experiment with containers, and post what I build as I go.
-                </p>
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:max-w-[780px]">
+          {projects.map((project) => (
+            <div key={project.name} className="skbox flex flex-col gap-4 border p-5">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h2 className="page-title text-[24px] sm:text-[26px]">
+                    {project.name}
+                  </h2>
+                  <p className="skname accent-text mt-1 text-xs sm:text-sm">
+                    {project.subtitle}
+                  </p>
+                </div>
+                {project.badge && (
+                  <span className="skill-chip skname inline-flex items-center gap-2 self-start rounded-full border px-3 py-1 text-xs">
+                    <FontAwesomeIcon icon={faLock} className="text-[11px]" />
+                    <span>{project.badge}</span>
+                  </span>
+                )}
               </div>
-              <a
-                href="https://github.com/Nikizh07/docker-learning"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Open Docker Learning repository"
-                className="inline-flex items-center justify-center self-start text-[28px] text-inherit transition-opacity duration-200 hover:opacity-70 sm:self-auto"
-              >
-                <FontAwesomeIcon icon={faGithub} />
-              </a>
-            </div>
 
-            <div className="skills flex flex-wrap gap-2 text-sm">
-              <span className="skill-chip rounded-full border px-3 py-1.5">Docker</span>
-              <span className="skill-chip rounded-full border px-3 py-1.5">Containers</span>
-              <span className="skill-chip rounded-full border px-3 py-1.5">Learning Log</span>
+              <ul className="abt-myself list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+                {project.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+
+              <div className="skills flex flex-wrap gap-2 text-sm">
+                {project.stack.map((tech) => (
+                  <span key={tech} className="skill-chip rounded-full border px-3 py-1.5">
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          ))}
         </div>
 
 

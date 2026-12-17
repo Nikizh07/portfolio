@@ -1,83 +1,105 @@
 import {
-    faCss3Alt,
+    faAws,
+    faDocker,
     faGithub,
     faGitAlt,
-    faHtml5,
     faJs,
+    faLinux,
+    faNodeJs,
     faPython,
     faReact,
 } from "@fortawesome/free-brands-svg-icons";
 import {
     faBolt,
+    faBrain,
     faCloud,
     faCode,
+    faCubes,
     faDatabase,
     faGlobe,
-    faLaptopCode,
+    faKey,
     faLanguage,
+    faLayerGroup,
+    faLock,
+    faNetworkWired,
+    faRobot,
+    faRocket,
     faServer,
-    faWind,
+    faSitemap,
+    faTerminal,
 } from "@fortawesome/free-solid-svg-icons";
 
 const data = {
     skills: [
         {
-            name: "Programming Languages",
+            name: "Languages",
             content: [
-               {name: "Python" , icon: faPython},
-               {name: "Javascript" , icon: faJs},
-               {name: "Golang" , icon: faCode}
-        
-            ]
+                { name: "Python", icon: faPython },
+                { name: "TypeScript", icon: faCode },
+                { name: "JavaScript", icon: faJs },
+                { name: "SQL", icon: faDatabase },
+            ],
         },
         {
-            name: "Web Frontend",
+            name: "Frontend",
             content: [
-                {name: "Html" , icon: faHtml5},
-                {name: "Css" , icon: faCss3Alt},
-                {name: "React" , icon: faReact},
-                {name: "Tailwind" , icon: faWind}
-            ]
+                { name: "React", icon: faReact },
+                { name: "Material UI (MUI)", icon: faLayerGroup },
+            ],
         },
         {
-            name: "Web Backend",
+            name: "Backend & APIs",
             content: [
-                {name: "Flask" , icon: faServer},
-                {name: "FastApi" , icon: faBolt}
-            ]
+                { name: "Node.js", icon: faNodeJs },
+                { name: "Express.js", icon: faServer },
+                { name: "REST APIs", icon: faNetworkWired },
+                { name: "GraphQL", icon: faSitemap },
+                { name: "JWT Auth", icon: faKey },
+            ],
         },
         {
             name: "Databases",
             content: [
-                {name: "Mongodb" , icon: faDatabase},
-                {name: "Sqlite" , icon: faDatabase}
-            ]
+                { name: "PostgreSQL", icon: faDatabase },
+            ],
+        },
+        {
+            name: "DevOps & Tools",
+            content: [
+                { name: "Docker", icon: faDocker },
+                { name: "Docker Compose", icon: faCubes },
+                { name: "Git", icon: faGitAlt },
+                { name: "GitHub", icon: faGithub },
+                { name: "GitHub Actions", icon: faBolt },
+                { name: "CI/CD", icon: faRocket },
+                { name: "Linux", icon: faLinux },
+            ],
         },
         {
             name: "Cloud",
             content: [
-                {name: "Heroku" , icon: faServer},
-                {name: "Netlify" , icon: faCloud},
-                {name: "Vercel" , icon: faCloud}
-            ]
+                { name: "AWS Fundamentals", icon: faAws },
+                { name: "EC2", icon: faServer },
+                { name: "S3", icon: faCloud },
+                { name: "IAM", icon: faLock },
+            ],
         },
         {
-            name: "Tools",
+            name: "AI / ML",
             content: [
-                {name: "Git" , icon: faGitAlt},
-                {name: "Github" , icon: faGithub},
-                {name: "VsCode" , icon: faLaptopCode}
-
-            ]
+                { name: "ML Fundamentals", icon: faBrain },
+                { name: "Claude Code", icon: faTerminal },
+                { name: "Ollama", icon: faRobot },
+            ],
         },
         {
             name: "Human Languages",
             content: [
-                {name: "Tamil" , icon: faLanguage},
-                {name: "English" , icon: faGlobe}
-            ]
-        }
-    ]
-}
+                { name: "Tamil", icon: faLanguage },
+                { name: "English", icon: faGlobe },
+            ],
+        },
+    ],
+};
 
-export default  data;
+export default data;
